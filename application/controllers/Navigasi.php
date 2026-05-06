@@ -57,4 +57,8 @@ class Navigasi extends CI_Controller {
             $this->load->view('v_navigasi_ar', $data);
         }
     }
+
+    public function dummy_presisi() {
+        $this->load->view('dummy_presisi');
+    }
 }

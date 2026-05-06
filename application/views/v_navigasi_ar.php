@@ -22,6 +22,28 @@
         background: rgba(0, 0, 0, 0.6);
         backdrop-filter: blur(8px);
     }
+    #btn-pindah-scan {
+        display: none; /* Sembunyi di awal */
+        width: 100%;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: white;
+        font-weight: 800;
+        padding: 18px;
+        border-radius: 20px;
+        margin-top: 20px;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #btn-pindah-scan:active {
+        transform: scale(0.95);
+    }
 </style>
 </head>
 
@@ -103,6 +125,11 @@
                             <div id="dist-info" class="text-3xl font-black text-blue-600 tracking-tighter leading-none">--</div>
                             <div class="text-[9px] text-gray-400 font-bold mt-1 uppercase">Meter</div>
                         </div>
+                        <button id="btn-pindah-scan" 
+                                onclick="navigator.vibrate(50); window.location.href='<?= base_url('navigasi/dummy_presisi') ?>'"
+                                class="hidden w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-blue-200 transition-all active:scale-95 uppercase tracking-wider text-sm">
+                            Mulai Scan Objek
+                        </button>
                     </div>
 
                     <div class="mt-4 pt-4 border-t border-gray-200/60 flex items-center gap-3">
@@ -213,58 +240,59 @@
         // ================= CEK GERAK =================
         const moving = isReallyMoving(uLat, uLng);
 
-    
-
-
         // ================= JARAK =================
         const rawDist = getDistance(uLat, uLng, t.lat, t.lng);
         const dist = smoothDistance(rawDist);
         buildRings(dist);
 
-
-        document.getElementById('status').innerText =
-            'Menuju Titik ' + (currentIndex + 1);
+        document.getElementById('status').innerText = 'Menuju Titik ' + (currentIndex + 1);
         document.getElementById('dist-info').innerText = dist + ' m';
 
         // ================= DETEKSI SAMPAI =================
-        if (dist <= ARRIVE_RADIUS) insideRadiusCount++;
-        else insideRadiusCount = 0;
-
-        if (insideRadiusCount >= REQUIRED_STABLE && !isSwitching) {
-            isSwitching = true;
-            navigator.vibrate?.(200);
-
-            setTimeout(() => {
-                currentIndex++;
-                insideRadiusCount = 0;
-                smoothDist = null;
-
-                if (currentIndex >= waypoints.length) {
-                    arrow.classList.add('hidden');
-                    document.getElementById('status').innerText =
-                        '🎉 Anda sudah sampai di lokasi';
-                    document.getElementById('dist-info').innerText = '';
-                    return;
-                }
-
-                syncMarkers();
-                isSwitching = false;
-            }, 600);
+        if (dist <= ARRIVE_RADIUS) {
+            insideRadiusCount++;
+        } else {
+            insideRadiusCount = 0;
         }
 
-        // ================= BEARING =================
+        // Cek jika sudah stabil di lokasi
+        if (insideRadiusCount >= REQUIRED_STABLE) {
+            
+            // JIKA INI ADALAH TITIK TERAKHIR
+            if (currentIndex === waypoints.length - 1) {
+                // 1. Tampilkan Tombol Scan (Pastikan ID tombol sesuai di HTML)
+                document.getElementById('btn-pindah-scan').style.display = 'block';
+                
+                // 2. Update Status
+                document.getElementById('status').innerText = '🎉 ANDA SUDAH SAMPAI!';
+                
+                // 3. Sembunyikan Panah Navigasi agar fokus ke tombol
+                arrow.classList.add('hidden');
+                
+                navigator.vibrate?.([200, 100, 200]);
+            } 
+            // JIKA MASIH ADA TITIK BERIKUTNYA (Auto continue untuk titik transit)
+            else if (!isSwitching) {
+                isSwitching = true;
+                navigator.vibrate?.(200);
+                setTimeout(() => {
+                    currentIndex++;
+                    insideRadiusCount = 0;
+                    smoothDist = null;
+                    syncMarkers();
+                    isSwitching = false;
+                }, 600);
+            }
+        }
+
+        // ================= BEARING (Arah Panah) =================
         if (moving) {
-            const bearing =
-                getBearing(uLat, uLng, t.lat, t.lng) - deviceHeading;
-
+            const bearing = getBearing(uLat, uLng, t.lat, t.lng) - deviceHeading;
             lastBearing = bearing;
-
-        arrow.style.transform = `rotate(${bearing}deg)`;
+            arrow.style.transform = `rotate(${bearing}deg)`;
         } else {
-            // DIAM → kunci arah terakhir
             arrow.style.transform = `rotate(${lastBearing}deg)`;
         }
-
     });
 
     document.addEventListener('DOMContentLoaded', syncMarkers);

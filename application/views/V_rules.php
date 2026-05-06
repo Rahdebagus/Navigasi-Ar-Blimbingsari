@@ -22,42 +22,52 @@
     </header>
 
     <main class="container mx-auto px-6 mt-10 pb-20">
-        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-            
-            <div class="space-y-6">
-                <div class="flex items-center space-x-3 p-2 ml-4">
-                    <div class="bg-green-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
-                        <i class="fa-solid fa-check text-xl"></i>
-                    </div>
-                    <h2 class="text-2xl font-black uppercase tracking-tight text-green-700">Things To Do</h2>
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+        
+        <div class="space-y-6">
+            <div class="flex items-center space-x-3 p-2 ml-4">
+                <div class="bg-green-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-check text-xl"></i>
                 </div>
-
-                <?php foreach($rules as $r): if($r->type == 'do'): ?>
-                <div class="bg-white p-6 rounded-[2rem] shadow-md border-l-8 border-green-500 hover:shadow-xl transition-shadow">
-                    <h3 class="font-black text-lg text-gray-800 uppercase tracking-tight"><?= $r->judul ?></h3>
-                    <p class="text-gray-600 mt-2 text-sm leading-relaxed"><?= $r->deskripsi ?></p>
-                </div>
-                <?php endif; endforeach; ?>
+                <h2 class="text-2xl font-black uppercase tracking-tight text-green-700">Things To Do</h2>
             </div>
 
-            <div class="space-y-6">
-                <div class="flex items-center space-x-3 p-2 ml-4">
-                    <div class="bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
-                        <i class="fa-solid fa-xmark text-xl"></i>
-                    </div>
-                    <h2 class="text-2xl font-black uppercase tracking-tight text-red-700">Things Not To Do</h2>
+            <?php foreach($rules as $r): if($r->tipe == 'do'): ?>
+            <div class="bg-white p-6 rounded-[2rem] shadow-md border-l-8 border-green-500 hover:shadow-xl transition-shadow">
+                <h3 class="font-black text-lg text-gray-800 uppercase tracking-tight"><?= $r->judul_id ?></h3>
+                <p class="text-[10px] text-orange-700 font-bold italic uppercase tracking-tight -mt-1 mb-2"><?= $r->judul_eng ?></p>
+                
+                <div class="space-y-2">
+                    <p class="text-gray-600 text-sm leading-relaxed"><?= $r->deskripsi_id ?></p>
+                    <p class="text-gray-400 text-[11px] italic border-t border-gray-50 pt-1"><?= $r->deskripsi_eng ?></p>
                 </div>
-
-                <?php foreach($rules as $r): if($r->type == 'dont'): ?>
-                <div class="bg-white p-6 rounded-[2rem] shadow-md border-l-8 border-red-500 hover:shadow-xl transition-shadow">
-                    <h3 class="font-black text-lg text-gray-800 uppercase tracking-tight"><?= $r->judul ?></h3>
-                    <p class="text-gray-600 mt-2 text-sm leading-relaxed"><?= $r->deskripsi ?></p>
-                </div>
-                <?php endif; endforeach; ?>
             </div>
-
+            <?php endif; endforeach; ?>
         </div>
-    </main>
+
+        <div class="space-y-6">
+            <div class="flex items-center space-x-3 p-2 ml-4">
+                <div class="bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-black uppercase tracking-tight text-red-700">Things Not To Do</h2>
+            </div>
+
+            <?php foreach($rules as $r): if($r->tipe == 'dont'): ?>
+            <div class="bg-white p-6 rounded-[2rem] shadow-md border-l-8 border-red-500 hover:shadow-xl transition-shadow">
+                <h3 class="font-black text-lg text-gray-800 uppercase tracking-tight"><?= $r->judul_id ?></h3>
+                <p class="text-[10px] text-orange-700 font-bold italic uppercase tracking-tight -mt-1 mb-2"><?= $r->judul_eng ?></p>
+
+                <div class="space-y-2">
+                    <p class="text-gray-600 text-sm leading-relaxed"><?= $r->deskripsi_id ?></p>
+                    <p class="text-gray-400 text-[11px] italic border-t border-gray-50 pt-1"><?= $r->deskripsi_eng ?></p>
+                </div>
+            </div>
+            <?php endif; endforeach; ?>
+        </div>
+
+    </div>
+</main>
 
     <footer class="text-center py-10 text-gray-400 text-[10px] uppercase tracking-widest font-bold">
         &copy; 2026 GKPB Jemaat "Pniel" Blimbingsari

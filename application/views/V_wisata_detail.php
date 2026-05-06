@@ -10,7 +10,7 @@
 <body class="bg-white">
 
     <div class="relative h-[50vh] md:h-[60vh] w-full">
-        <img src="<?= base_url('assets/img/'.$item->gambar) ?>" class="w-full h-full object-cover">
+        <img src="<?= base_url('assets/uploads/'.$item->gambar) ?>" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
         <a href="<?= base_url('objekwisata') ?>" class="absolute top-8 left-6 bg-white/20 backdrop-blur-md text-white p-3 rounded-full hover:bg-white hover:text-orange-900 transition">
             <i class="fa-solid fa-arrow-left text-xl"></i>

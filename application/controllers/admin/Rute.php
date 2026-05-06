@@ -47,7 +47,7 @@ class Rute extends CI_Controller {
         ];
         
         $this->M_Navigasi->insert($data);
-        redirect('admin/navigasi');
+        redirect('admin/rute');
     }
 
     public function update() {
@@ -64,13 +64,13 @@ class Rute extends CI_Controller {
         ];
         
         $this->M_Navigasi->update($id, $data);
-        redirect('admin/navigasi');
+        redirect('admin/rute');
     }
 
     public function hapus($id) {
         if ($id) {
             $this->M_Navigasi->delete($id);
         }
-        redirect('admin/navigasi');
+        redirect('admin/rute');
     }
 }

@@ -26,7 +26,7 @@
             <?php foreach($wisata as $w): ?>
             <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-gray-100 flex flex-col">
                 <div class="h-56 overflow-hidden">
-                    <img src="<?= base_url('assets/img/'.$w->gambar) ?>" class="w-full h-full object-cover">
+                    <img src="<?= base_url('assets/uploads/'.$w->gambar) ?>" class="w-full h-full object-cover">
                 </div>
               <div class="p-8">
                 <span class="text-[10px] font-black text-orange-700 uppercase tracking-[0.2em]"><?= $w->kategori ?></span>

@@ -48,14 +48,41 @@
 
                     <td class="px-6 py-6 align-top">
                         <div class="max-w-xs space-y-3 bg-gray-50/50 p-3 rounded-xl border border-gray-100">
+
+                            <!-- Filosofi ID -->
                             <div class="text-[11px] text-gray-600 leading-relaxed">
-                                <p class="text-[8px] font-black text-orange-900/30 uppercase mb-1 tracking-widest">Filosofi ID</p>
-                                <?= $w->filosofi_id ?: '<span class="text-gray-300 italic">Tidak ada data</span>' ?>
+                                <p class="text-[8px] font-black text-orange-900/30 uppercase mb-1 tracking-widest">
+                                    Filosofi ID
+                                </p>
+
+                                <?php if ($w->filosofi_id): ?>
+                                    <span title="<?= $w->filosofi_id ?>">
+                                        <?= strlen($w->filosofi_id) > 80 
+                                            ? substr($w->filosofi_id, 0, 80) . '...' 
+                                            : $w->filosofi_id ?>
+                                    </span>
+                                <?php else: ?>
+                                    <span class="text-gray-300 italic">Tidak ada data</span>
+                                <?php endif; ?>
                             </div>
+
+                            <!-- Philosophy EN -->
                             <div class="text-[11px] text-gray-400 leading-relaxed italic border-t border-gray-100 pt-2">
-                                <p class="text-[8px] font-black text-orange-900/30 uppercase mb-1 tracking-widest">Philosophy EN</p>
-                                <?= $w->filosofi_eng ?: '<span class="text-gray-300 italic">No data</span>' ?>
+                                <p class="text-[8px] font-black text-orange-900/30 uppercase mb-1 tracking-widest">
+                                    Philosophy EN
+                                </p>
+
+                                <?php if ($w->filosofi_eng): ?>
+                                    <span title="<?= $w->filosofi_eng ?>">
+                                        <?= strlen($w->filosofi_eng) > 80 
+                                            ? substr($w->filosofi_eng, 0, 80) . '...' 
+                                            : $w->filosofi_eng ?>
+                                    </span>
+                                <?php else: ?>
+                                    <span class="text-gray-300 italic">No data</span>
+                                <?php endif; ?>
                             </div>
+
                         </div>
                     </td>
 
