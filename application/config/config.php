@@ -23,8 +23,18 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-// $config['base_url'] = 'http://localhost:8888/navigasi/';
-$config['base_url'] = 'https://unmyopic-nonempirically-marcelene.ngrok-free.dev/navigasi/';
+// Auto-detect base_url from the request host so the SAME code works for:
+//   * local dev  -> http://localhost:8080/        (php -S localhost:8080 router.php)
+//   * ngrok share -> https://wafer-irrigate-aggregate.ngrok-free.dev/
+//     (ngrok http 8080 --url https://wafer-irrigate-aggregate.ngrok-free.dev)
+// NOTE: assumes the project folder is served at the site ROOT (port 8080),
+// not under a subpath. For plain XAMPP Apache use the commented line below.
+// $config['base_url'] = 'http://localhost/Project/Navigasi_miko/Navigasi_miko/navigasi/';
+$host   = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost:8080';
+$secure = (strpos($host, 'ngrok') !== false)
+       || (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
+       || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+$config['base_url'] = ($secure ? 'https://' : 'http://') . $host . '/';
 
 /*
 |--------------------------------------------------------------------------

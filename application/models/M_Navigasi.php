@@ -5,7 +5,7 @@ class M_Navigasi extends CI_Model {
 
     // Ambil daftar unik ID awal dan join ke tabel objek_wisata untuk ambil namanya
     public function get_list_asal() {
-        return $this->db->select('rute_navigasi.titik_awal, objek_wisata.nama_id')
+        return $this->db->select('rute_navigasi.titik_awal, objek_wisata.nama_id, objek_wisata.nama_eng')
                         ->from('rute_navigasi')
                         ->join('objek_wisata', 'objek_wisata.id = rute_navigasi.titik_awal')
                         ->distinct()
@@ -15,7 +15,7 @@ class M_Navigasi extends CI_Model {
 
     // Ambil daftar unik ID tujuan dan join ke tabel objek_wisata
     public function get_list_tujuan() {
-        return $this->db->select('rute_navigasi.tujuan, objek_wisata.nama_id')
+        return $this->db->select('rute_navigasi.tujuan, objek_wisata.nama_id, objek_wisata.nama_eng')
                         ->from('rute_navigasi')
                         ->join('objek_wisata', 'objek_wisata.id = rute_navigasi.tujuan')
                         ->distinct()
@@ -32,8 +32,11 @@ class M_Navigasi extends CI_Model {
 
     // Fungsi tambahan untuk mengambil nama satu objek saja (untuk tampilan di AR)
     public function get_nama_objek($id) {
-        $query = $this->db->select('nama_id')->where('id', $id)->get('objek_wisata')->row();
-        return $query ? $query->nama_id : "Lokasi";
+        $query = $this->db->select('nama_id, nama_eng')->where('id', $id)->get('objek_wisata')->row();
+        if (!$query) return "Lokasi";
+        $CI = &get_instance();
+        $lang = $CI->session->userdata('language') ?? 'indonesian';
+        return ($lang === 'english') ? $query->nama_eng : $query->nama_id;
     }
 
     public function get_all_admin() {

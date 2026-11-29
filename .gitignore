@@ -30,3 +30,9 @@ user_guide_src/cilexer/pycilexer.egg-info/*
 *.sublime-project
 /tests/tests/
 /tests/results/
+
+# npm dependencies (rebuild with: npm install)
+node_modules/
+
+# backup files
+*.bak

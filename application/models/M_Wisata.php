@@ -1,6 +1,10 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * @property CI_Session $session
+ * @property CI_DB_query_builder $db
+ */
 class M_Wisata extends CI_Model {
 
     // 1. Mengambil semua data (Read)
@@ -44,6 +48,27 @@ class M_Wisata extends CI_Model {
     public function update_wisata($id, $data) {
         $this->db->where('id', $id);
         return $this->db->update('objek_wisata', $data);
+    }
+
+    public function get_all_wisata_by_target_index() {
+        return $this->db->order_by('target_index', 'ASC')->get('objek_wisata')->result();
+    }
+
+    /**
+     * Get attractions with language-specific ordering (HELPER)
+     * Usage: $this->M_Wisata->get_wisata_by_language('english')
+     */
+    public function get_wisata_by_language($lang = 'indonesian') {
+        $this->db->order_by('id', 'DESC');
+        $data = $this->db->get('objek_wisata')->result();
+        
+        // Store language in session context for view helpers
+        if (!function_exists('get_instance')) {
+            $CI = &get_instance();
+            $CI->session->set_userdata('language', $lang);
+        }
+        
+        return $data;
     }
 
 }

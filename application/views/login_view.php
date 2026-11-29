@@ -27,7 +27,7 @@
                     <label class="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Username</label>
                     <input type="text" name="username" required class="w-full bg-gray-50 border-2 border-gray-100 py-4 px-5 rounded-2xl focus:border-orange-900 outline-none font-bold">
                 </div>
-
+                
                 <div class="space-y-3">
                     <label class="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Password</label>
                     <input type="password" name="password" required class="w-full bg-gray-50 border-2 border-gray-100 py-4 px-5 rounded-2xl focus:border-orange-900 outline-none font-bold">

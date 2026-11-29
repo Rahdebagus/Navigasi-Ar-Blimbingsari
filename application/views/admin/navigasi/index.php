@@ -42,7 +42,7 @@
                     </td>
                     <td class="px-6 py-4">
                         <div class="text-[10px] font-mono text-gray-500 bg-gray-50 p-2 rounded-xl inline-block border border-gray-100 italic">
-                            <?= $n->lat ?>, <?= $n->lng ?>
+                            <?= $n->lat ?? 'N/A' ?>, <?= $n->lng ?? 'N/A' ?>
                         </div>
                     </td>
                     <td class="px-6 py-4">

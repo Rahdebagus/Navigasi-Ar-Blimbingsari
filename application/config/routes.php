@@ -52,3 +52,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['default_controller'] = 'welcome';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+// Explicit public routes (safe against rewrite/ngrok quirks)
+$route['objekwisata']                   = 'objekwisata/index';
+$route['objekwisata/detail/(:num)']     = 'objekwisata/detail/$1';
+$route['rules']                         = 'rules/index';
+$route['language/switch/(:any)']        = 'language/switch/$1';
+$route['language/set/(:any)']           = 'language/set/$1';
+
+// Navigasi / AR
+$route['navigasi']                      = 'navigasi/index';
+$route['navigasi/mulai']                = 'navigasi/mulai';
+// $route['navigasi/dummy_presisi']        = 'navigasi/dummy_presisi';
+// Short alias so the AR demo can also be opened via /dummy_presisi
+$route['dummy_presisi']                 = 'navigasi/dummy_presisi';

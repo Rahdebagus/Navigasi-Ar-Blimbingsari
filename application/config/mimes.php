@@ -182,5 +182,10 @@ return array(
 	'odt'	=>	'application/vnd.oasis.opendocument.text',
 	'odm'	=>	'application/vnd.oasis.opendocument.text-master',
 	'ott'	=>	'application/vnd.oasis.opendocument.text-template',
-	'oth'	=>	'application/vnd.oasis.opendocument.text-web'
+	'oth'	=>	'application/vnd.oasis.opendocument.text-web',
+
+	// AR assets — browsers report these as octet-stream most of the time.
+	'glb'   => array('model/gltf-binary', 'application/octet-stream', 'application/gltf-buffer', 'application/x-binary'),
+	'gltf'  => array('model/gltf+json', 'application/json', 'application/octet-stream'),
+	'mind'  => array('application/octet-stream', 'application/x-mind', 'application/binary', '')
 );

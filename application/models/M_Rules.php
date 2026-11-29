@@ -1,6 +1,9 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * @property CI_DB_query_builder $db
+ */
 class M_Rules extends CI_Model {
 
     // Mengambil semua aturan wisata

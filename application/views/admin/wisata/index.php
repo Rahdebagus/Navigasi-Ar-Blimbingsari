@@ -1,106 +1,92 @@
-<div class="max-w mx-auto">
-    <div class="flex justify-between items-center mb-8">
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-start mb-10 gap-4">
         <div>
-            <h1 class="text-2xl font-black text-gray-900 uppercase tracking-tighter">Data Objek Wisata</h1>
-            <p class="text-gray-500 text-xs font-bold uppercase tracking-widest mt-1">Kelola konten multibahasa dan aset AR</p>
+            <h1 class="text-3xl font-black text-gray-900 uppercase tracking-tighter">Data Objek Wisata</h1>
+            <p class="text-gray-500 text-xs font-bold uppercase tracking-widest mt-2">Kelola konten multibahasa dan aset AR</p>
         </div>
-        <button onclick="document.getElementById('modalTambahWisata').classList.remove('hidden')" class="bg-orange-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-orange-800 shadow-xl transition-all">
-            <i class="fa-solid fa-plus mr-2"></i> Tambah Data
+        <button onclick="document.getElementById('modalTambahWisata').classList.remove('hidden')" class="bg-orange-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-orange-800 shadow-xl transition-all flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-plus"></i> Tambah Data
         </button>
     </div>
 
-    <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-gray-100">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="bg-gray-50 border-b border-gray-100">
-                    <th class="px-6 py-4 text-[10px] font-black uppercase text-gray-400">Media & Nama</th>
-                    <th class="px-6 py-4 text-[10px] font-black uppercase text-gray-400">Detail Deskripsi (ID/EN)</th>
-                    <th class="px-6 py-4 text-[10px] font-black uppercase text-gray-400">Makna Filosofis</th>
-                    <th class="px-6 py-4 text-[10px] font-black uppercase text-gray-400 text-center">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-50">
-                <?php foreach($wisata as $w): ?>
-                <tr class="hover:bg-orange-50/20 transition-all">
-                    <td class="px-6 py-6 align-top min-w-[200px]">
-                        <div class="space-y-3">
-                            <img src="<?= base_url('assets/uploads/'.$w->gambar) ?>" class="w-full h-64 object-cover rounded-2xl shadow-md border-2 border-white">
-                            <div>
-                                <p class="font-black text-gray-800 text-sm leading-tight"><?= $w->nama_id ?></p>
-                                <p class="text-[10px] text-orange-700 font-bold italic uppercase tracking-tighter"><?= $w->nama_eng ?></p>
-                                <span class="inline-block mt-2 bg-gray-100 text-gray-500 text-[8px] font-black px-2 py-0.5 rounded uppercase"><?= $w->kategori ?></span>
-                            </div>
+    <!-- Cards Grid -->
+    <?php if (empty($wisata)): ?>
+        <div class="bg-white rounded-[2.5rem] shadow-lg border border-gray-100 p-12 text-center">
+            <i class="fa-solid fa-inbox text-4xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500 font-bold">Belum ada data objek wisata</p>
+        </div>
+    <?php else: ?>
+        <div class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6">
+            <?php foreach($wisata as $w): ?>
+            <div class="bg-white rounded-[2.5rem] shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl hover:border-orange-200 transition-all group">
+                <!-- Image -->
+                <div class="relative overflow-hidden h-64 bg-gray-100">
+                    <img src="<?= base_url('assets/uploads/'.$w->gambar) ?>" 
+                         alt="<?= htmlspecialchars($w->nama_id) ?>"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-4 right-4 bg-orange-900/90 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        <?= htmlspecialchars($w->kategori) ?>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 space-y-4">
+                    <!-- Nama -->
+                    <div>
+                        <p class="font-black text-lg text-gray-900 leading-tight"><?= htmlspecialchars($w->nama_id) ?></p>
+                        <p class="text-sm text-orange-700 font-bold italic mt-1"><?= htmlspecialchars($w->nama_eng) ?></p>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <div class="space-y-2 border-t border-gray-100 pt-3">
+                        <div>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Deskripsi ID</p>
+                            <p class="text-sm text-gray-600 line-clamp-2 leading-relaxed">
+                                <?= htmlspecialchars($w->deskripsi_id) ?: '—' ?>
+                            </p>
                         </div>
-                    </td>
-
-                    <td class="px-6 py-6 align-top">
-                        <div class="max-w-xs space-y-3">
-                            <div class="text-[11px] text-gray-600 leading-relaxed line-clamp-3">
-                                <span class="text-[9px] font-black text-gray-300 mr-1 uppercase">ID:</span>
-                                <?= $w->deskripsi_id ?>
-                            </div>
-                            <div class="text-[11px] text-gray-400 leading-relaxed italic border-t border-gray-50 pt-2 line-clamp-3">
-                                <span class="text-[9px] font-black text-gray-300 mr-1 uppercase">EN:</span>
-                                <?= $w->deskripsi_eng ?>
-                            </div>
+                        <div>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Description EN</p>
+                            <p class="text-sm text-gray-500 italic line-clamp-2 leading-relaxed">
+                                <?= htmlspecialchars($w->deskripsi_eng) ?: '—' ?>
+                            </p>
                         </div>
-                    </td>
+                    </div>
 
-                    <td class="px-6 py-6 align-top">
-                        <div class="max-w-xs space-y-3 bg-gray-50/50 p-3 rounded-xl border border-gray-100">
-
-                            <!-- Filosofi ID -->
-                            <div class="text-[11px] text-gray-600 leading-relaxed">
-                                <p class="text-[8px] font-black text-orange-900/30 uppercase mb-1 tracking-widest">
-                                    Filosofi ID
-                                </p>
-
-                                <?php if ($w->filosofi_id): ?>
-                                    <span title="<?= $w->filosofi_id ?>">
-                                        <?= strlen($w->filosofi_id) > 80 
-                                            ? substr($w->filosofi_id, 0, 80) . '...' 
-                                            : $w->filosofi_id ?>
-                                    </span>
-                                <?php else: ?>
-                                    <span class="text-gray-300 italic">Tidak ada data</span>
-                                <?php endif; ?>
-                            </div>
-
-                            <!-- Philosophy EN -->
-                            <div class="text-[11px] text-gray-400 leading-relaxed italic border-t border-gray-100 pt-2">
-                                <p class="text-[8px] font-black text-orange-900/30 uppercase mb-1 tracking-widest">
-                                    Philosophy EN
-                                </p>
-
-                                <?php if ($w->filosofi_eng): ?>
-                                    <span title="<?= $w->filosofi_eng ?>">
-                                        <?= strlen($w->filosofi_eng) > 80 
-                                            ? substr($w->filosofi_eng, 0, 80) . '...' 
-                                            : $w->filosofi_eng ?>
-                                    </span>
-                                <?php else: ?>
-                                    <span class="text-gray-300 italic">No data</span>
-                                <?php endif; ?>
-                            </div>
-
+                    <!-- Filosofi -->
+                    <div class="space-y-2 border-t border-gray-100 pt-3 bg-orange-50/40 -mx-6 -mb-6 px-6 py-3 rounded-b-[2rem]">
+                        <div>
+                            <p class="text-[10px] font-black text-orange-900 uppercase tracking-widest mb-1">Filosofi ID</p>
+                            <p class="text-xs text-gray-700 line-clamp-2">
+                                <?= htmlspecialchars($w->filosofi_id) ?: 'Tidak ada data' ?>
+                            </p>
                         </div>
-                    </td>
-
-                    <td class="px-6 py-6 align-top">
-                        <div class="flex flex-col space-y-2 items-center">
-                            <button onclick="editWisata(<?= htmlspecialchars(json_encode($w)) ?>)" class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all shadow-sm">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-                            <a href="<?= base_url('admin/objek_wisata/hapus/'.$w->id) ?>" onclick="return confirm('Hapus destinasi ini?')" class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-sm">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </a>
+                        <div>
+                            <p class="text-[10px] font-black text-orange-900 uppercase tracking-widest mb-1">Philosophy EN</p>
+                            <p class="text-xs text-gray-600 italic line-clamp-2">
+                                <?= htmlspecialchars($w->filosofi_eng) ?: 'No data' ?>
+                            </p>
                         </div>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="px-6 py-3 bg-gray-50 border-t border-gray-100 flex gap-2">
+                    <button onclick="editWisata(<?= htmlspecialchars(json_encode($w)) ?>)" 
+                            class="flex-1 bg-blue-50 text-blue-600 py-2 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                    <a href="<?= base_url('admin/objek_wisata/hapus/'.$w->id) ?>" 
+                       onclick="return confirm('Hapus destinasi ini?')" 
+                       class="flex-1 bg-red-50 text-red-600 py-2 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i> Hapus
+                    </a>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </div>
 
 <div id="modalTambahWisata" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">

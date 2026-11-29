@@ -9,6 +9,7 @@ class Rules extends CI_Controller {
     public function __construct() {
         parent::__construct();
         $this->load->model('M_Rules');
+        $this->load->helper('language');
     }
 
     public function index() {

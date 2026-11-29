@@ -22,14 +22,24 @@ class Auth extends CI_Controller {
     // Fungsi untuk proses pengecekan login
     public function login_process()
     {
-        $username = $this->input->post('username');
-        $password = $this->input->post('password');
+        $username = trim((string) $this->input->post('username'));
+        $password = (string) $this->input->post('password');
 
-        // Data statis (Nanti bisa diganti ambil dari model/database)
-        if ($username == "admin" && $password == "12345") {
-            
+        // Akun admin disimpan di tabel `users` (password berupa hash bcrypt).
+        // Buat / ganti password lewat terminal:
+        //   C:\xampp\php\php.exe scripts\set_password.php admin
+        $user = null;
+        if ($username !== '' && $password !== '') {
+            $user = $this->db->get_where('users', array('username' => $username), 1)->row();
+        }
+
+        if ($user && password_verify($password, $user->password)) {
+
+            // Cegah session fixation: ganti session ID setelah login berhasil
+            $this->session->sess_regenerate(TRUE);
+
             $data_session = array(
-                'username' => $username,
+                'username' => $user->username,
                 'status' => "logged_in"
             );
 

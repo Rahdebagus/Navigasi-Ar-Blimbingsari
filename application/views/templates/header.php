@@ -44,6 +44,11 @@
             class="flex items-center px-4 py-3 text-orange-100 hover:bg-orange-800 rounded-2xl transition-all font-bold text-sm tracking-wide <?= ($segment == 'rute') ? 'bg-orange-800/80 shadow-inner' : '' ?>">
                 <i class="fa-solid fa-route mr-3 w-5 text-center"></i> Rute Navigasi
             </a>
+
+            <a href="<?= base_url('admin/mindar') ?>" 
+            class="flex items-center px-4 py-3 text-orange-100 hover:bg-orange-800 rounded-2xl transition-all font-bold text-sm tracking-wide <?= ($segment == 'mindar') ? 'bg-orange-800/80 shadow-inner' : '' ?>">
+                <i class="fa-solid fa-cube mr-3 w-5 text-center"></i> MindAR Objects
+            </a>
             
             <div class="pt-10">
                 <a href="<?= base_url('auth/logout') ?>" class="flex items-center px-4 py-3 text-orange-300 hover:text-white hover:bg-red-900 rounded-2xl transition-all font-bold text-sm tracking-wide border border-orange-800/50">

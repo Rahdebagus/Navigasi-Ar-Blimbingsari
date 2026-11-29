@@ -4,7 +4,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 /**
  * @property CI_Session $session
  * @property M_Navigasi $M_Navigasi
- * @property CI_Input $input
+ * @property M_Mindar   $M_Mindar
+ * @property CI_Input   $input
  */
 class Navigasi extends CI_Controller {
 
@@ -14,8 +15,8 @@ class Navigasi extends CI_Controller {
         // Load resources
         $this->load->database(); 
         $this->load->library(['session', 'form_validation']);
-        $this->load->helper(['url', 'form']);
-        
+        $this->load->helper(['url', 'form', 'language']);
+
         // Load Model
         $this->load->model('M_Navigasi');
     }
@@ -57,8 +58,25 @@ class Navigasi extends CI_Controller {
             $this->load->view('v_navigasi_ar', $data);
         }
     }
+public function dummy_presisi() {
+    $this->load->model('M_Mindar');
 
-    public function dummy_presisi() {
-        $this->load->view('dummy_presisi');
-    }
+    $marker_file = 'targets.mind';
+    $marker_path = FCPATH . 'assets/marker/' . $marker_file;
+
+    $data['ar_objects'] = $this->M_Mindar->get_ar_objects();
+
+    $data['mind_src'] = 'assets/marker/' . $marker_file;
+    $data['mind_filename'] = $marker_file;
+    $data['model_base'] = 'assets/pemandu/';
+
+    $data['debug_ar'] = [
+        'marker_path'   => $marker_path,
+        'marker_exists' => file_exists($marker_path),
+        'marker_size'   => file_exists($marker_path) ? filesize($marker_path) : 0,
+        'total_data'    => count($data['ar_objects'])
+    ];
+
+    $this->load->view('dummy_presisi', $data);
+}
 }
