@@ -26,9 +26,10 @@ class Navigasi extends CI_Controller {
         $data = [
             'lokasi_asal'   => $this->M_Navigasi->get_list_asal(),
             'lokasi_tujuan' => $this->M_Navigasi->get_list_tujuan(),
+            'lokasi_objek'  => $this->M_Navigasi->get_lokasi_objek(),
             'title'         => 'Menu Utama Navigasi'
         ];
-        
+
         $this->load->view('v_menu_utama', $data);
     }
 
@@ -37,14 +38,49 @@ class Navigasi extends CI_Controller {
         $tujuan = $this->input->post('tujuan', TRUE);
 
         if (!$asal || !$tujuan) {
-            $this->session->set_flashdata('error', 'Silakan pilih asal dan tujuan.');
+            $this->session->set_flashdata('error', get_text('Silakan pilih asal dan tujuan.', 'Please choose a start point and a destination.'));
             redirect('navigasi');
         }
 
-        $waypoints = $this->M_Navigasi->get_rute($asal, $tujuan);
+        if ($asal === 'gps') {
+            // Berangkat dari posisi GPS pengunjung yang sebenarnya
+            $lat = filter_var($this->input->post('lat'), FILTER_VALIDATE_FLOAT);
+            $lng = filter_var($this->input->post('lng'), FILTER_VALIDATE_FLOAT);
+
+            if ($lat === false || $lng === false || abs($lat) > 90 || abs($lng) > 180) {
+                $this->session->set_flashdata('error', get_text(
+                    'Lokasi GPS Anda belum terdeteksi. Izinkan akses lokasi lalu coba lagi.',
+                    'Your GPS location has not been detected yet. Allow location access and try again.'
+                ));
+                redirect('navigasi');
+            }
+
+            // Objek terdekat dari posisi sekarang dipakai sebagai titik awal rute
+            $terdekat = null;
+            $jarak_min = INF;
+            foreach ($this->M_Navigasi->get_lokasi_objek() as $o) {
+                $d = $this->jarak_meter($lat, $lng, $o->lat, $o->lng);
+                if ($d < $jarak_min) { $jarak_min = $d; $terdekat = $o->id; }
+            }
+
+            $waypoints = [];
+            if ($terdekat !== null && (string) $terdekat !== (string) $tujuan) {
+                $waypoints = $this->M_Navigasi->get_rute($terdekat, $tujuan);
+            }
+            if (empty($waypoints)) {
+                $waypoints = $this->M_Navigasi->get_rute_ke_tujuan($tujuan);
+            }
+            $asal = $terdekat !== null ? $terdekat : 'gps';
+        } else {
+            $waypoints = $this->M_Navigasi->get_rute($asal, $tujuan);
+        }
 
         if (empty($waypoints)) {
-            // ... (pesan error tetap sama) ...
+            $this->session->set_flashdata('error', get_text(
+                'Rute ke tujuan ini belum tersedia.',
+                'A route to this destination is not available yet.'
+            ));
+            redirect('navigasi');
         } else {
             // AMBIL NAMA ASLI DARI ID
             $nama_tujuan = $this->M_Navigasi->get_nama_objek($tujuan);
@@ -58,6 +94,15 @@ class Navigasi extends CI_Controller {
             $this->load->view('v_navigasi_ar', $data);
         }
     }
+    // Jarak dua koordinat dalam meter (rumus haversine)
+    private function jarak_meter($lat1, $lng1, $lat2, $lng2) {
+        $r = 6371000;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLng = deg2rad($lng2 - $lng1);
+        $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
+        return $r * 2 * atan2(sqrt($a), sqrt(1 - $a));
+    }
+
 public function dummy_presisi() {
     $this->load->model('M_Mindar');
 

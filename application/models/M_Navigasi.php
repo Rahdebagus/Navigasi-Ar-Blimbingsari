@@ -30,6 +30,48 @@ class M_Navigasi extends CI_Model {
         return $this->db->get('rute_navigasi')->result();
     }
 
+    /**
+     * Koordinat setiap objek wisata, diambil dari titik TERAKHIR rute yang
+     * menuju objek tersebut (objek_wisata sendiri tidak menyimpan lat/lng).
+     * Dipakai untuk peta "Lokasi Saat Ini" dan mencari objek terdekat dari GPS.
+     */
+    public function get_lokasi_objek() {
+        $rows = $this->db->select('r.titik_awal, r.tujuan, r.urutan, r.lat, r.lng, ow.nama_id, ow.nama_eng')
+                         ->from('rute_navigasi r')
+                         ->join('objek_wisata ow', 'ow.id = r.tujuan')
+                         ->where('r.lat IS NOT NULL', null, false)
+                         ->where('r.lng IS NOT NULL', null, false)
+                         ->order_by('r.tujuan', 'ASC')
+                         ->order_by('r.titik_awal', 'ASC')
+                         ->order_by('r.urutan', 'DESC')
+                         ->get()
+                         ->result();
+
+        $lokasi = [];
+        foreach ($rows as $r) {
+            // Baris pertama per tujuan = titik terakhir dari rute pertama
+            if (isset($lokasi[$r->tujuan])) continue;
+            $lokasi[$r->tujuan] = (object) [
+                'id'       => (int) $r->tujuan,
+                'nama_id'  => $r->nama_id,
+                'nama_eng' => $r->nama_eng,
+                'lat'      => (float) $r->lat,
+                'lng'      => (float) $r->lng,
+            ];
+        }
+        return array_values($lokasi);
+    }
+
+    // Rute apa saja yang berakhir di $tujuan (dipakai saat berangkat dari GPS)
+    public function get_rute_ke_tujuan($tujuan) {
+        $row = $this->db->select_min('titik_awal')
+                        ->where('tujuan', $tujuan)
+                        ->get('rute_navigasi')
+                        ->row();
+        if (!$row || $row->titik_awal === null) return [];
+        return $this->get_rute($row->titik_awal, $tujuan);
+    }
+
     // Fungsi tambahan untuk mengambil nama satu objek saja (untuk tampilan di AR)
     public function get_nama_objek($id) {
         $query = $this->db->select('nama_id, nama_eng')->where('id', $id)->get('objek_wisata')->row();

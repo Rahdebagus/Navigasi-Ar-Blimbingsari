@@ -68,7 +68,7 @@
                             </h2>
 
                             <p class="text-gray-500 mt-3 text-sm line-clamp-2">
-                                <?= get_lang_field($w, 'deskripsi') ?>
+                                <?= get_lang_field($w, 'filosofi') ?>
                             </p>
 
                             <a href="<?= site_url('objekwisata/detail/' . $w->id) ?>"

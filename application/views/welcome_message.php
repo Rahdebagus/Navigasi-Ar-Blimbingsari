@@ -27,8 +27,8 @@
         <div class="container mx-auto px-4 py-6 md:py-10">
             <nav class="flex justify-between items-center bg-white/95 backdrop-blur-md rounded-full px-6 py-2 shadow-2xl transition-all">
                 <div class="flex items-center space-x-3">
-                    <img class="w-10 h-10" src="<?php echo base_url("assets/logo.png"); ?>">
-                    <span class="text-black font-black text-sm md:text-lg tracking-tighter">GKPB</span>
+                    <img class="w-10 h-10 object-contain" alt="GKPB" src="<?php echo base_url("assets/gkpb.png"); ?>">
+                    <span class="text-black font-black text-sm md:text-lg tracking-tighter">GKPB PNIEL Blimbingsari</span>
                 </div>
 
                 <div class="hidden md:flex items-center space-x-8 text-gray-700 font-bold text-sm">
@@ -98,17 +98,13 @@
             <div class="bg-green-700/90 backdrop-blur-xl text-white p-6 rounded-[2.5rem] flex items-center justify-between shadow-2xl border border-white/20">
                 <div class="flex items-center space-x-5">
                     <div class="bg-white/20 w-14 h-14 flex items-center justify-center rounded-2xl text-3xl">
-                        <i class="fa-regular fa-clock"></i>
+                        <i class="fa-solid fa-circle-info"></i>
                     </div>
                     <div>
-                        <p class="text-xs uppercase font-bold tracking-[0.3em] opacity-70">
-                            <?php echo get_text('JAM BUKA', 'OPENING HOURS'); ?>
+                        <p class="text-xs uppercase font-bold tracking-[0.3em] opacity-99">
+                            <?php echo get_text('GKPB ADALAH SINGKATAN DARI GEREJA KRISTEN PROTESTAN DI BALI DAN PNIEL, YANG BERARTI "BERTEMU DENGAN MUKA DENGAN ALLAH" (KEJADIAN 32:24-32)', 'GKPB STANDS FOR THE PROTESTANT CHRISTIAN CHURCH IN BALI AND PNIEL, WHICH MEANS “MEETING GOD FACE TO FACE” (GENESIS 32:24–32).'); ?>
                         </p>
-                        <p class="text-xl md:text-2xl font-black">07.00 AM - 07.00 PM</p>
                     </div>
-                </div>
-                <div class="hidden sm:block bg-white text-green-800 px-4 py-1 rounded-full text-xs font-bold uppercase">
-                    <?php echo get_text('Buka Sekarang', 'Open Now'); ?>
                 </div>
             </div>
         </div>

@@ -38,8 +38,6 @@
             </div>
 
            <div>
-    <h3 class="font-black text-gray-800 uppercase tracking-widest text-sm mb-4 border-b pb-2"><?= get_text('Deskripsi Lengkap', 'Full Description') ?></h3>
-    <p class="text-gray-600 leading-loose text-justify"><?= get_lang_field($item, 'deskripsi') ?></p>
 </div>
         </div>
     </main>
