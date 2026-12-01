@@ -4,7 +4,7 @@
  * @property CI_Session $session
  * @property CI_Input $input
  * @property CI_Upload $upload
- * @property M_wisata $M_wisata
+ * @property M_Wisata $M_Wisata
  */
 
 class Objek_wisata extends CI_Controller {
@@ -12,19 +12,13 @@ class Objek_wisata extends CI_Controller {
     public function __construct() {
         parent::__construct();
         if($this->session->userdata('status') != "logged_in") redirect(base_url("auth"));
-        $this->load->model('M_wisata');
+        $this->load->model('M_Wisata');
     }
 
     public function index() {
-        $data['wisata'] = $this->M_wisata->get_all_wisata();
+        $data['wisata'] = $this->M_Wisata->get_all_wisata();
         $this->load->view('templates/header');
         $this->load->view('admin/wisata/index', $data);
-        $this->load->view('templates/footer');
-    }
-
-    public function tambah() {
-        $this->load->view('templates/header');
-        $this->load->view('admin/wisata/tambah');
         $this->load->view('templates/footer');
     }
 
@@ -50,20 +44,13 @@ class Objek_wisata extends CI_Controller {
             'gambar'        => $gambar
         ];
 
-        $this->M_wisata->insert($data);
+        $this->M_Wisata->insert($data);
         redirect('admin/objek_wisata');
     }
 
-    public function edit($id) {
-    $data['wisata'] = $this->M_wisata->get_wisata_by_id($id);
-    $this->load->view('templates/header');
-    $this->load->view('admin/wisata/edit', $data);
-    $this->load->view('templates/footer');
-}
-
 public function update() {
     $id = $this->input->post('id');
-    $old_data = $this->M_wisata->get_wisata_by_id($id);
+    $old_data = $this->M_Wisata->get_wisata_by_id($id);
 
     $config['upload_path']   = './assets/uploads/';
     $config['allowed_types'] = 'jpg|png|jpeg';
@@ -98,12 +85,12 @@ public function update() {
         'gambar'        => $gambar
     ];
 
-    $this->M_wisata->update_wisata($id, $data);
+    $this->M_Wisata->update_wisata($id, $data);
     redirect('admin/objek_wisata');
 }
 
     public function hapus($id) {
-        $this->M_wisata->delete($id);
+        $this->M_Wisata->delete($id);
         redirect('admin/objek_wisata');
     }
 }

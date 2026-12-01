@@ -14,6 +14,6 @@ class Rules extends CI_Controller {
 
     public function index() {
         $data['rules'] = $this->M_Rules->get_all_rules();
-        $this->load->view('v_rules', $data);
+        $this->load->view('V_rules', $data);
     }
 }

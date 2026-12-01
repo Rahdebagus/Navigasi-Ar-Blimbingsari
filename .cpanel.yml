@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/bumdesmu/gkpbblimbingsari.com
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/tar -cf /tmp/deploy_nav.tar --exclude=./.git --exclude=./.gitignore --exclude=./.cpanel.yml --exclude=./.editorconfig --exclude=./node_modules --exclude=./serve.bat --exclude='./*.sql' --exclude=./application/config/production --exclude=./application/cache --exclude=./application/logs .
+    - /bin/tar -xf /tmp/deploy_nav.tar -C $DEPLOYPATH --no-overwrite-dir
+    - /bin/rm -f /tmp/deploy_nav.tar
+    - /bin/chmod 755 $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/application/cache $DEPLOYPATH/application/logs
+    - /bin/chmod 755 $DEPLOYPATH/application/cache $DEPLOYPATH/application/logs

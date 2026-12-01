@@ -5,7 +5,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @property CI_Session $session
  * @property CI_Input $input
  * @property M_Navigasi $M_Navigasi
- * @property M_wisata $M_wisata
+ * @property M_Wisata $M_Wisata
  * @property DB_query_builder $db
  */
 class Rute extends CI_Controller {
@@ -19,7 +19,7 @@ class Rute extends CI_Controller {
         
         // Load Model
         $this->load->model('M_Navigasi');
-        $this->load->model('M_wisata'); // Pastikan nama file & class model wisata sesuai
+        $this->load->model('M_Wisata'); // Pastikan nama file & class model wisata sesuai
     }
 
     public function index() {

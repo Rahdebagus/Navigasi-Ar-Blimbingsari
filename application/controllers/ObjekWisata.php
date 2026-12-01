@@ -20,13 +20,13 @@ class ObjekWisata extends CI_Controller
     {
         // Garis merah akan hilang karena @property di atas memberi tahu editor
         $data['wisata'] = $this->M_Wisata->get_all_wisata();
-        $this->load->view('v_wisata_index', $data);
+        $this->load->view('V_wisata_index', $data);
     }
 
     public function detail($id)
     {
         $data['item'] = $this->M_Wisata->get_wisata_by_id($id);
         if (!$data['item']) show_404();
-        $this->load->view('v_wisata_detail', $data);
+        $this->load->view('V_wisata_detail', $data);
     }
 }

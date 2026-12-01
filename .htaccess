@@ -6,3 +6,9 @@ RewriteRule ^(.*)$ index.php/$1 [L]
 <FilesMatch "(?i)(.*\.sql|.*\.bat|composer\.(json|lock)|package(-lock)?\.json|router\.php|\.gitignore|\.editorconfig)$">
     Require all denied
 </FilesMatch>
+
+# --- produksi ---
+SetEnvIf Host "(gkpbblimbingsari\.com|bumdesmunggu\.com)$" CI_ENV=production
+AddType model/gltf-binary .glb
+AddType model/gltf+json .gltf
+AddType application/octet-stream .mind
